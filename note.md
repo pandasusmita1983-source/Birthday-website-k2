@@ -13,5 +13,5 @@ Wishing you endless happiness, success, and beautiful experiences ahead. Never l
 
 Happy Birthday once again, Dada! Truly grateful our paths crossed. ❤️
 
-![My photo](assets/image k2/image5.jpeg)
+![My photo](assets/image-k2/image5.jpeg)
 Happy Birthday! 
