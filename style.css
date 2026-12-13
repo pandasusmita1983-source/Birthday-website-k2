@@ -1,0 +1,43 @@
+:root{--ivory:#F3EADF;--charcoal:#292624;--taupe:#B89B89;--rose:#A66F70;--gold:#C8A66A;
+--head:"Cormorant Garamond",Georgia,serif;--body:"Inter",system-ui,sans-serif;--hand:"Caveat",cursive}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow-x:hidden}
+body{background:radial-gradient(ellipse at 50% 30%,#3a3532 0%,var(--charcoal) 70%);color:var(--ivory);font-family:var(--body);font-weight:300}
+[hidden]{display:none!important}
+#app{min-height:100dvh}
+.stage{height:100dvh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:8vh 1.5rem 3vh}
+#intro{overflow:hidden}
+h1{font-family:var(--head);font-weight:600;font-size:clamp(2.4rem,9vw,4.5rem);color:var(--gold)}
+#message{margin-top:.8rem;max-width:28rem;font-size:clamp(1rem,3.5vw,1.2rem);line-height:1.6;opacity:.85}
+#cake-container{position:relative;flex:1;min-height:0;width:100%;max-width:560px}
+#cake-container canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:manipulation}
+#hint{font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;color:var(--taupe);padding-top:.5rem}
+#prompt{padding-top:.5rem;font-family:var(--head);font-size:1.4rem}
+.row{display:flex;gap:.7rem;justify-content:center;margin-top:.8rem;flex-wrap:wrap}
+button{font:inherit;font-family:var(--body);font-size:.95rem;padding:.7rem 1.3rem;border-radius:999px;border:1px solid var(--gold);background:var(--gold);color:var(--charcoal);cursor:pointer}
+button.ghost{background:transparent;color:var(--gold)}
+button:disabled{opacity:.6}
+#status{position:fixed;bottom:.6rem;left:0;right:0;text-align:center;font-size:.8rem;color:var(--taupe);z-index:20;pointer-events:none;padding:0 1rem}
+#music-btn{position:fixed;top:.8rem;right:.8rem;z-index:20;padding:.4rem .9rem;font-size:.8rem}
+
+/* Balloons */
+#balloons{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5}
+.balloon{position:absolute;border:0;padding:0;pointer-events:auto;cursor:pointer;background:center/contain no-repeat;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.balloon.flat{border-radius:50% 50% 48% 48%/58% 58% 42% 42%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.55),transparent 30%),var(--c);box-shadow:inset -6px -8px 14px rgba(0,0,0,.2)}
+.balloon.flat::before{content:"";position:absolute;left:50%;top:100%;width:1px;height:44px;background:rgba(243,234,223,.5)}
+.confetti{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:6}
+
+/* Polaroid collage (all slots exist from the start so nothing jumps) */
+#collage{position:fixed;left:0;right:0;top:48%;bottom:0;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:.7rem;padding:.8rem;--pw:120px;z-index:2;pointer-events:none}
+.polaroid{position:relative;width:var(--pw);padding:calc(var(--pw)*.06) calc(var(--pw)*.06) calc(var(--pw)*.2);background:#fbf7f0;box-shadow:0 6px 16px rgba(0,0,0,.4);visibility:hidden;opacity:0}
+.polaroid img,.polaroid .missing{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#ddd}
+.polaroid .missing{display:flex;align-items:center;justify-content:center;border:1px dashed var(--taupe);color:var(--charcoal);font-size:.65rem;text-align:center;padding:.3rem}
+.polaroid figcaption{position:absolute;left:0;right:0;bottom:calc(var(--pw)*.04);text-align:center;font-family:var(--hand);font-size:calc(var(--pw)*.13);color:var(--charcoal)}
+
+/* Final note */
+#note{position:fixed;left:50%;top:50%;z-index:10;width:min(88vw,24rem);max-height:80vh;overflow:auto;padding:1.6rem 1.5rem;
+background:#f6efe3;color:var(--charcoal);border-radius:4px;box-shadow:0 14px 40px rgba(0,0,0,.55);font-family:var(--hand);font-size:clamp(1.25rem,4.5vw,1.6rem);line-height:1.35}
+#note p+p{margin-top:.8rem}
+#note img{display:block;max-width:100%;max-height:40vh;margin:.6rem auto 0;border-radius:2px}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
